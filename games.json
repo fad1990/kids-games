@@ -1,0 +1,38 @@
+[
+  { 
+    "id": "game1", 
+    "title": "Run Witch Run", 
+    "category": "Arcade", 
+    "thumb": "games/game1/thumb.png" 
+  },
+  { 
+    "id": "game2", 
+    "title": "Hurdles", 
+    "category": "Sports", 
+    "thumb": "games/game2/thumb.png" 
+  },
+  { 
+    "id": "game3", 
+    "title": "Coloring Dog Animal", 
+    "category": "Arcade", 
+    "thumb": "games/game3/thumb.png" 
+  },
+  { 
+    "id": "game4", 
+    "title": "Coloring Kitty Cate", 
+    "category": "Arcade", 
+    "thumb": "games/game4/thumb.png" 
+  },
+  { 
+    "id": "game5", 
+    "title": "Dinosaur Coloring Book", 
+    "category": "Arcade", 
+    "thumb": "games/game5/thumb.png" 
+  },
+  { 
+    "id": "game6", 
+    "title": "Barney Coloring", 
+    "category": "Arcade", 
+    "thumb": "games/game6/thumb.png" 
+  }
+]

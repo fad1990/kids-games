@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Play Game - GameHub Zone</title>
+
+    <!-- Monetag MultiTag Integration -->
+    <script src="https://3nbf4.com/act/files/tag.min.js" data-zone="11816557" data-domain="3nbf4.com" async data-cfasync="false"></script>
+    <!-- Monetag In-Page Push Banner -->
+    <script src="https://3nbf4.com/act/files/tag.min.js" data-zone="11816543" data-domain="3nbf4.com" async data-cfasync="false"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background: linear-gradient(-45deg, #0d131d, #1e1b4b, #311042, #075985, #0d131d);
+            background-size: 400% 400%;
+            animation: neonBgAnimation 14s ease infinite;
+            color: #f8fafc; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            overflow: hidden;
+        }
+
+        @keyframes neonBgAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 10px 20px; 
+            background-color: rgba(22, 31, 46, 0.85); 
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn { 
+            background: linear-gradient(135deg, #0284c7, #38bdf8); 
+            color: #ffffff; 
+            text-decoration: none; 
+            padding: 8px 16px; 
+            border-radius: 6px; 
+            font-weight: 600; 
+            font-size: 0.85rem;
+            transition: 0.2s;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        .back-btn:hover { 
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        #gameTitle {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        }
+
+        .yt-header-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #ff0000;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+
+        .yt-header-btn:hover {
+            background: #cc0000;
+            transform: scale(1.02);
+        }
+
+        .fullscreen-btn {
+            background-color: rgba(30, 41, 59, 0.8);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .fullscreen-btn:hover {
+            background-color: #0284c7;
+            color: #fff;
+        }
+
+        .main-container { 
+            display: flex; 
+            flex: 1; 
+            width: 100%; 
+            height: calc(100vh - 55px); 
+            position: relative;
+        }
+
+        .side-panel { 
+            width: 160px; 
+            background-color: rgba(22, 31, 46, 0.6); 
+            backdrop-filter: blur(8px);
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            padding: 12px 8px;
+            gap: 12px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            overflow-y: auto;
+        }
+
+        .side-panel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .side-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #a855f7;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            text-shadow: 0 0 6px rgba(168, 85, 247, 0.4);
+        }
+
+        .side-game-card {
+            width: 100%;
+            background-color: rgba(13, 19, 29, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #fff;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .side-game-card:hover {
+            transform: scale(1.04);
+            border-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+        }
+
+        .side-game-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .side-game-card span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        .game-wrapper {
+            flex: 1;
+            height: 100%;
+            background-color: #000;
+            position: relative;
+        }
+
+        .game-area { 
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .side-panel {
+                display: none;
+            }
+            .yt-header-btn span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-btn">&larr; Home</a>
+        <h2 id="gameTitle">Loading...</h2>
+        <div class="header-actions">
+            <!-- زر يوتيوب في صفحة اللعبة -->
+            <a href="https://www.youtube.com/@KidsColoring-o4z" target="_blank" class="yt-header-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>YouTube</span>
+            </a>
+            <button class="fullscreen-btn" onclick="toggleFullscreen()">Fullscreen</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="side-panel" id="leftPanel">
+            <span class="side-title">More Games</span>
+        </aside>
+
+        <div class="game-wrapper">
+            <iframe 
+                id="gameFrame" 
+                class="game-area" 
+                src="" 
+                allow="autoplay; fullscreen; pointer-lock; keyboard-lock; gamepad" 
+                allowfullscreen="true">
+            </iframe>
+        </div>
+
+        <aside class="side-panel" id="rightPanel">
+            <span class="side-title">Trending</span>
+        </aside>
+    </div>
+
+    <script>
+        const DIRECT_LINK_URL = "https://omg10.com/4/11823652";
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const folder = urlParams.get('folder');
+        const title = urlParams.get('title');
+
+        if (title) {
+            const decodedTitle = decodeURIComponent(title);
+            document.getElementById('gameTitle').innerText = decodedTitle;
+            document.title = `${decodedTitle} - GameHub Zone`;
+        }
+
+        if (folder) {
+            document.getElementById('gameFrame').src = `games/${folder}/index.html`;
+        } else {
+            document.getElementById('gameFrame').src = `games/game1/index.html`;
+        }
+
+        async function loadSidebarGames() {
+            try {
+                const res = await fetch('games.json');
+                const games = await res.json();
+                
+                let availableGames = games.filter(g => g.id !== folder);
+                
+                for (let i = availableGames.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [availableGames[i], availableGames[j]] = [availableGames[j], availableGames[i]];
+                }
+
+                const leftPanel = document.getElementById('leftPanel');
+                const rightPanel = document.getElementById('rightPanel');
+
+                const leftGames = availableGames.slice(0, 4);
+                const rightGames = availableGames.slice(4, 8);
+
+                renderSideCards(leftPanel, leftGames);
+                renderSideCards(rightPanel, rightGames);
+
+            } catch (e) {
+                console.error("Error loading games.json:", e);
+            }
+        }
+
+        function playSideGame(event, gameId, gameTitle) {
+            event.preventDefault();
+            if (DIRECT_LINK_URL) {
+                window.open(DIRECT_LINK_URL, '_blank');
+            }
+            window.location.href = `game.html?folder=${gameId}&title=${encodeURIComponent(gameTitle)}`;
+        }
+
+        function renderSideCards(panelElement, gamesList) {
+            const titleElement = panelElement.querySelector('.side-title');
+            panelElement.innerHTML = '';
+            panelElement.appendChild(titleElement);
+
+            gamesList.forEach(game => {
+                const card = document.createElement('a');
+                card.href = `game.html?folder=${game.id}&title=${encodeURIComponent(game.title)}`;
+                card.className = 'side-game-card';
+                card.onclick = (e) => playSideGame(e, game.id, game.title);
+                card.innerHTML = `
+                    <img src="${game.thumb}" alt="${game.title}">
+                    <span>${game.title}</span>
+                `;
+                panelElement.appendChild(card);
+            });
+        }
+
+        loadSidebarGames();
+
+        function toggleFullscreen() {
+            const gameFrame = document.getElementById('gameFrame');
+            if (gameFrame.requestFullscreen) {
+                gameFrame.requestFullscreen();
+            } else if (gameFrame.webkitRequestFullscreen) {
+                gameFrame.webkitRequestFullscreen();
+            } else if (gameFrame.msRequestFullscreen) {
+                gameFrame.msRequestFullscreen();
+            }
+        }
+    </script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

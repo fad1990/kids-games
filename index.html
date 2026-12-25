@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids-Games</title>
+  
+  <meta name="monetag" content="1bae16effc28f5b6f3505dcad7d628b6" />
+
+  <!-- 1. Monetag Vignette Banner -->
+  <script>(function(s){s.dataset.zone='11827469',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  
+  <!-- 2. Monetag MultiTag Integration -->
+  <script src="https://3nbf4.com/act/files/tag.min.js" data-zone="11816557" data-domain="3nbf4.com" async data-cfasync="false"></script>
+  
+  <!-- 3. Monetag In-Page Push Banner -->
+  <script src="https://3nbf4.com/act/files/tag.min.js" data-zone="11816543" data-domain="3nbf4.com" async data-cfasync="false"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .loading-spinner {
+      text-align: center;
+      padding: 20px;
+      color: #38bdf8;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Kids Coloring & Rhymes Logo" class="logo-img">
+      <span class="logo-text">Kids-Games</span>
+    </a>
+    
+    <div class="nav-right">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search games..." oninput="handleSearch()">
+      </div>
+      <!-- زر يوتيوب -->
+      <a href="https://www.youtube.com/@KidsColoring-o4z" target="_blank" class="yt-header-btn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        <span>YouTube</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Categories Bar -->
+  <div class="categories-container">
+    <button class="cat-btn active" onclick="filterCategory('all', event)">All</button>
+    <button class="cat-btn" onclick="filterCategory('Arcade', event)">Arcade</button>
+    <button class="cat-btn" onclick="filterCategory('Sports', event)">Sports</button>
+    <button class="cat-btn" onclick="filterCategory('Puzzle', event)">Puzzle</button>
+    <button class="cat-btn" onclick="filterCategory('Action', event)">Action</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- بنر دعائي لقناة يوتيوب -->
+    <div class="yt-promo-banner">
+      <div class="yt-promo-content">
+        <h3>🎬 Watch Fun Videos & Nursery Rhymes!</h3>
+        <p>Subscribe to <strong>Kids Coloring & Rhymes</strong> on YouTube for animated stories & songs.</p>
+      </div>
+      <a href="https://www.youtube.com/@KidsColoring-o4z" target="_blank" class="yt-subscribe-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        Subscribe Now
+      </a>
+    </div>
+
+    <h2 class="section-title">All Games (<span id="totalGamesCount">0</span>)</h2>
+    <div class="games-grid" id="gamesContainer"></div>
+    <div class="loading-spinner" id="loadingSpinner">Loading more games...</div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <img src="logo.png" alt="Kids Coloring & Rhymes Logo" class="footer-logo">
+    <p>&copy; 2026 Kids Coloring & Rhymes. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const DIRECT_LINK_URL = "https://omg10.com/4/11823652";
+
+    let allGames = [];
+    let filteredGames = [];
+    let loadedCount = 0;
+    const batchSize = 20;
+    let isLoading = false;
+
+    async function fetchGames() {
+      try {
+        const res = await fetch('games.json');
+        allGames = await res.json();
+        filteredGames = [...allGames];
+        document.getElementById('totalGamesCount').innerText = filteredGames.length;
+        loadMoreGames();
+      } catch (err) {
+        console.error("Error loading games.json:", err);
+      }
+    }
+
+    function playGame(event, gameId, gameTitle) {
+      event.preventDefault();
+      const gameUrl = `game.html?folder=${gameId}&title=${encodeURIComponent(gameTitle)}`;
+
+      if (DIRECT_LINK_URL) {
+        window.open(DIRECT_LINK_URL, '_blank');
+      }
+      window.location.href = gameUrl;
+    }
+
+    function loadMoreGames() {
+      if (isLoading || loadedCount >= filteredGames.length) return;
+
+      isLoading = true;
+      document.getElementById('loadingSpinner').style.display = 'block';
+
+      setTimeout(() => {
+        const container = document.getElementById('gamesContainer');
+        const nextBatch = filteredGames.slice(loadedCount, loadedCount + batchSize);
+
+        nextBatch.forEach(game => {
+          const card = document.createElement('a');
+          card.href = `game.html?folder=${game.id}&title=${encodeURIComponent(game.title)}`;
+          card.className = 'game-card';
+          card.onclick = (e) => playGame(e, game.id, game.title);
+          card.innerHTML = `
+            <div class="card-thumb">
+              <img src="${game.thumb}" alt="${game.title}" loading="lazy">
+            </div>
+            <div class="card-info">
+              <h3>${game.title}</h3>
+              <span class="tag">${game.category}</span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        loadedCount += nextBatch.length;
+        isLoading = false;
+        document.getElementById('loadingSpinner').style.display = 'none';
+      }, 200);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
+        loadMoreGames();
+      }
+    });
+
+    function resetAndRender() {
+      loadedCount = 0;
+      document.getElementById('gamesContainer').innerHTML = '';
+      document.getElementById('totalGamesCount').innerText = filteredGames.length;
+      loadMoreGames();
+    }
+
+    function handleSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      filteredGames = allGames.filter(g => g.title.toLowerCase().includes(query));
+      resetAndRender();
+    }
+
+    function filterCategory(category, event) {
+      document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (category === 'all') {
+        filteredGames = [...allGames];
+      } else {
+        filteredGames = allGames.filter(g => g.category.toLowerCase() === category.toLowerCase());
+      }
+      resetAndRender();
+    }
+
+    fetchGames();
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
